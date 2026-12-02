@@ -80,6 +80,7 @@
     toggle.textContent = showHidden ? 'Re-hide' : 'Show';
     toggle.onclick = function () { showHidden = !showHidden; refresh(); };
     bar.appendChild(label); bar.appendChild(toggle);
+    bar.style.display = cards().length ? 'flex' : 'none';
     observer.observe(document.body, { childList: true, subtree: true });
   }
 
