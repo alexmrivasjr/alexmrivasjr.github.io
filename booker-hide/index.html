@@ -1,0 +1,87 @@
+<title>Booker Lot Hider</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow column, like a sale bill — big lot-style step numbers, copy box up top */
+:root{
+  --bg:#f5f3ee; --card:#ffffff; --fg:#1d1f1c; --muted:#5f625b; --line:#d9d5cb;
+  --accent:#b3261e; --ok:#2e7d32; --code:#efece4;
+  --display:'Archivo',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171816; --card:#21231f; --fg:#ecebe6; --muted:#a3a59d; --line:#363832;
+  --accent:#ef6b5f; --ok:#7bc67f; --code:#2a2c27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171816; --card:#21231f; --fg:#ecebe6; --muted:#a3a59d; --line:#363832;
+  --accent:#ef6b5f; --ok:#7bc67f; --code:#2a2c27; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+main{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font:800 clamp(28px,7vw,40px)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 19px/1.2 var(--display);margin:0;text-wrap:balance}
+.eyebrow{font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+p{margin:0}
+.lede{color:var(--muted);margin-top:10px}
+.copybox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+textarea{width:100%;box-sizing:border-box;height:84px;font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical}
+button{font:700 16px/1 var(--display);background:var(--accent);color:#fff;border:0;border-radius:24px;padding:14px 20px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#status{font-size:14px;color:var(--ok);min-height:1.3em}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.lotno{font:800 13px/1 var(--display);border:2px solid var(--fg);border-radius:4px;padding:6px 0;text-align:center}
+.steps li > div{min-width:0}
+.steps b{font-weight:600}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+section{display:flex;flex-direction:column;gap:12px}
+.note{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:10px}
+</style>
+
+<main>
+  <header>
+    <p class="eyebrow">For bookerauction.co · Samsung Internet</p>
+    <h1>Booker Lot Hider</h1>
+    <p class="lede">Adds a red <b>✕ Not interested</b> button to every lot. Lots you tap stay hidden on that phone after a refresh or after you sign out and back in.</p>
+  </header>
+
+  <div class="copybox">
+    <label for="bm"><h2>1. Copy the bookmark code</h2></label>
+    <textarea id="bm" readonly>javascript:(function%20()%20%7B%20if%20(window.__bkHide)%20%7B%20window.__bkHide.refresh()%3B%20return%3B%20%7D%20var%20KEY%20%3D%20'bkNotInterested'%3B%20var%20showHidden%20%3D%20false%3B%20function%20load()%20%7B%20try%20%7B%20return%20JSON.parse(localStorage.getItem(KEY))%20%7C%7C%20%7B%7D%3B%20%7D%20catch%20(e)%20%7B%20return%20%7B%7D%3B%20%7D%20%7D%20function%20save(d)%20%7B%20try%20%7B%20localStorage.setItem(KEY%2C%20JSON.stringify(d))%3B%20%7D%20catch%20(e)%20%7B%7D%20%7D%20var%20hidden%20%3D%20load()%3B%20var%20css%20%3D%20document.createElement('style')%3B%20css.textContent%20%3D%20'.bk-x%7Bposition%3Aabsolute%3Btop%3A6px%3Bright%3A6px%3Bz-index%3A50%3Bbackground%3A%23c62828%3Bcolor%3A%23fff%3Bborder%3A0%3Bborder-radius%3A16px%3B'%20%2B%20'padding%3A6px%2010px%3Bfont%3A600%2013px%2F1%20sans-serif%3Bbox-shadow%3A0%201px%204px%20rgba(0%2C0%2C0%2C.4)%7D'%20%2B%20'.bk-x.bk-undo%7Bbackground%3A%232e7d32%7D'%20%2B%20'.bk-dim%7Bopacity%3A.35%7D'%20%2B%20'%23bk-bar%7Bposition%3Afixed%3Bleft%3A10px%3Bbottom%3A10px%3Bz-index%3A99999%3Bbackground%3A%23222%3Bcolor%3A%23fff%3Bborder-radius%3A20px%3B'%20%2B%20'padding%3A8px%2012px%3Bfont%3A13px%2F1.2%20sans-serif%3Bbox-shadow%3A0%202px%208px%20rgba(0%2C0%2C0%2C.5)%3Bdisplay%3Aflex%3Bgap%3A10px%3Balign-items%3Acenter%7D'%20%2B%20'%23bk-bar%20button%7Bbackground%3A%23555%3Bcolor%3A%23fff%3Bborder%3A0%3Bborder-radius%3A12px%3Bpadding%3A5px%209px%3Bfont%3Ainherit%7D'%3B%20document.head.appendChild(css)%3B%20var%20bar%20%3D%20document.createElement('div')%3B%20bar.id%20%3D%20'bk-bar'%3B%20document.body.appendChild(bar)%3B%20function%20lotId(card)%20%7B%20var%20a%20%3D%20card.querySelector('a%5Bhref*%3D%22%2Flot%2F%22%5D')%3B%20var%20m%20%3D%20a%20%26%26%20a.getAttribute('href').match(%2F%5C%2Flot%5C%2F(%5Cd%2B)%2F)%3B%20return%20m%20%3F%20m%5B1%5D%20%3A%20null%3B%20%7D%20function%20cards()%20%7B%20var%20list%20%3D%20document.querySelectorAll('div.lot')%3B%20if%20(list.length)%20return%20list%3B%20var%20out%20%3D%20%5B%5D%3B%20document.querySelectorAll('a%5Bhref*%3D%22%2Flot%2F%22%5D').forEach(function%20(a)%20%7B%20var%20c%20%3D%20a.closest('li%2Carticle%2C%5Bclass*%3D%22lot%22%5D')%3B%20if%20(c%20%26%26%20out.indexOf(c)%20%3C%200)%20out.push(c)%3B%20%7D)%3B%20return%20out%3B%20%7D%20function%20apply(card)%20%7B%20var%20id%20%3D%20lotId(card)%3B%20if%20(!id)%20return%3B%20var%20btn%20%3D%20card.querySelector('%3Ascope%20%3E%20.bk-x')%3B%20if%20(!btn)%20%7B%20btn%20%3D%20document.createElement('button')%3B%20btn.className%20%3D%20'bk-x'%3B%20btn.type%20%3D%20'button'%3B%20btn.addEventListener('click'%2C%20function%20(e)%20%7B%20e.preventDefault()%3B%20e.stopPropagation()%3B%20if%20(hidden%5Bid%5D)%20delete%20hidden%5Bid%5D%3B%20else%20hidden%5Bid%5D%20%3D%20(card.innerText%20%7C%7C%20'').trim().split('%5Cn')%5B0%5D.slice(0%2C%2080)%20%7C%7C%20true%3B%20save(hidden)%3B%20refresh()%3B%20%7D%2C%20true)%3B%20if%20(getComputedStyle(card).position%20%3D%3D%3D%20'static')%20card.style.position%20%3D%20'relative'%3B%20card.appendChild(btn)%3B%20%7D%20var%20isHidden%20%3D%20!!hidden%5Bid%5D%3B%20btn.textContent%20%3D%20isHidden%20%3F%20'%E2%86%BA%20Undo'%20%3A%20'%E2%9C%95%20Not%20interested'%3B%20btn.classList.toggle('bk-undo'%2C%20isHidden)%3B%20card.classList.toggle('bk-dim'%2C%20isHidden%20%26%26%20showHidden)%3B%20card.style.display%20%3D%20isHidden%20%26%26%20!showHidden%20%3F%20'none'%20%3A%20''%3B%20%7D%20function%20refresh()%20%7B%20hidden%20%3D%20load()%3B%20observer.disconnect()%3B%20Array.prototype.forEach.call(cards()%2C%20apply)%3B%20var%20n%20%3D%20Object.keys(hidden).length%3B%20bar.innerHTML%20%3D%20''%3B%20var%20label%20%3D%20document.createElement('span')%3B%20label.textContent%20%3D%20'Hidden%3A%20'%20%2B%20n%3B%20var%20toggle%20%3D%20document.createElement('button')%3B%20toggle.textContent%20%3D%20showHidden%20%3F%20'Re-hide'%20%3A%20'Show'%3B%20toggle.onclick%20%3D%20function%20()%20%7B%20showHidden%20%3D%20!showHidden%3B%20refresh()%3B%20%7D%3B%20bar.appendChild(label)%3B%20bar.appendChild(toggle)%3B%20observer.observe(document.body%2C%20%7B%20childList%3A%20true%2C%20subtree%3A%20true%20%7D)%3B%20%7D%20var%20timer%3B%20var%20observer%20%3D%20new%20MutationObserver(function%20()%20%7B%20clearTimeout(timer)%3B%20timer%20%3D%20setTimeout(refresh%2C%20250)%3B%20%7D)%3B%20window.__bkHide%20%3D%20%7B%20refresh%3A%20refresh%20%7D%3B%20refresh()%3B%20%7D)()%3B%20</textarea>
+    <button id="copy" type="button">Copy code</button>
+    <p id="status" role="status"></p>
+  </div>
+
+  <section>
+    <h2>2. Save it as a bookmark (one time)</h2>
+    <ol class="steps">
+      <li><span class="lotno">A</span><div>In Samsung Internet, open any web page and tap the <b>☆ star</b> to bookmark it.</div></li>
+      <li><span class="lotno">B</span><div>Open <b>Bookmarks</b>, long-press that new bookmark and choose <b>Edit</b>.</div></li>
+      <li><span class="lotno">C</span><div>Rename it <code>Hide lots</code>. Delete everything in the URL field, paste the code, and save.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>3. Use it on Booker Auction</h2>
+    <ol class="steps">
+      <li><span class="lotno">LOT 1</span><div>Open an auction's lot list on bookerauction.co.</div></li>
+      <li><span class="lotno">LOT 2</span><div>Open <b>Bookmarks</b> and tap <b>Hide lots</b>. Red buttons appear on each lot, plus a small "Hidden: N" bar at the bottom left.</div></li>
+      <li><span class="lotno">LOT 3</span><div>Tap <b>✕ Not interested</b> on anything you want gone. Tap <b>Show</b> in the bar to see hidden lots again, and <b>↺ Undo</b> to bring one back for good.</div></li>
+    </ol>
+  </section>
+
+  <div class="note">
+    <p><b>Tap it once per visit.</b> A bookmark can't start by itself, so after a full refresh or reopening the site, tap <b>Hide lots</b> again. Your choices are remembered either way. Moving between pages of lots works without tapping again.</p>
+    <p><b>Where the list is kept:</b> in Samsung Internet's storage for bookerauction.co on this phone. Clearing browsing data or cookies for the site erases it. It doesn't sync to other devices.</p>
+    <p><b>If tapping the bookmark does nothing:</b> type <code>Hide lots</code> into the address bar and pick the bookmark from the suggestions.</p>
+  </div>
+</main>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var ta = document.getElementById('bm'), s = document.getElementById('status');
+  function fallback() { ta.focus(); ta.select(); s.textContent = 'Code selected. Long-press it and tap Copy.'; }
+  try {
+    navigator.clipboard.writeText(ta.value).then(function () { s.textContent = 'Copied. Now do step 2.'; }, fallback);
+  } catch (e) { fallback(); }
+});
+</script>
